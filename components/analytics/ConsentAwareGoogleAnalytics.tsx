@@ -50,10 +50,13 @@ function setGoogleAnalyticsDisabled(disabled: boolean) {
 
 function configureGoogleAnalytics() {
   window.dataLayer = window.dataLayer ?? [];
+  // gtag.js only processes `arguments` objects; a plain array (e.g. from
+  // rest params) is silently ignored and no hits are sent.
   window.gtag =
     window.gtag ??
-    function gtag(...args: unknown[]) {
-      window.dataLayer?.push(args);
+    function gtag() {
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer?.push(arguments);
     };
 
   setGoogleAnalyticsDisabled(false);
