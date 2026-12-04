@@ -1,3 +1,14 @@
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /$
+Allow: /privacy/
+Allow: /terms/
+Allow: /index.md
+Allow: /llms.txt
+Allow: /sitemap.xml
+Allow: /_next/static/
+Allow: /dotti-icon.svg
+Allow: /dotti-wordmark.svg
 Disallow: /
+
+Sitemap: https://dottiwork.com/sitemap.xml

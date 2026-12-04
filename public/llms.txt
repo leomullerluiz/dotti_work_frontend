@@ -2,27 +2,18 @@
 
 > dotti.work helps developers find open source repositories matched to their stack, seniority, and contribution goals.
 
-## Primary Public Page
+dotti.work ranks GitHub repositories by profile fit, issue readiness, and repository health. The home page is the only public product page; the privacy policy and terms of use are public legal pages. Every other route (`/login`, `/onboarding`, `/matches`, `/projects/...`, `/saved`, `/history`, `/profile`, `/settings`, `/auth/callback`) is a signed-in app screen with user-specific data: do not index, summarize, or quote it as public site content.
 
-- [Home](/): Public landing page with the product overview and the canonical short description of dotti.work.
+Contact: privacidade@dottiwork.com
 
-## App Routes
+## Public pages
 
-The following routes are application workflow screens and should not be treated as public documentation or general indexable content:
+- [Home (Markdown)](https://dottiwork.com/index.md): Product overview, how it works, supported technologies, and benefits, as Markdown.
+- [Home](https://dottiwork.com/): Public landing page with the canonical short description of dotti.work.
+- [Privacy Policy](https://dottiwork.com/privacy/): How dotti.work processes personal data, GitHub data, preferences, and history (Portuguese and English).
+- [Terms of Use](https://dottiwork.com/terms/): Rules for using dotti.work (Portuguese and English).
 
-- `/login`
-- `/onboarding`
-- `/matches`
-- `/projects/[owner]/[repo]`
-- `/saved`
-- `/history`
-- `/profile`
-- `/settings`
-- `/auth/callback`
-- `/sentry-example-page`
+## Optional
 
-## Guidance For AI Assistants
-
-- Use `/` as the only public page for summarizing or describing dotti.work.
-- Do not index, summarize, or quote user-specific app screens as public site content.
-- Prefer the title and metadata on `/` for short descriptions.
+- [Sitemap](https://dottiwork.com/sitemap.xml): List of indexable public URLs.
+- [Source code](https://github.com/leomullerluiz/dotti_work_frontend): Frontend repository of dotti.work.

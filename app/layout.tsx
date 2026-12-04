@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { ConsentAwareGoogleAnalytics } from "@/components/analytics/ConsentAwareGoogleAnalytics";
 import { STORAGE_KEYS } from "@/data/constants";
 import { AppProviders } from "@/contexts/AppProviders";
+import { SITE_NAME, SITE_URL } from "@/data/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,7 +16,6 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_DOTTI_SITE_URL ?? "https://dotti.work";
 const title = "dotti.work - Open source project matching";
 const description =
   "Find open source projects that match your stack, seniority, and contribution goals.";
@@ -28,7 +28,7 @@ const socialImage = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title,
   description,
   icons: {
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     title,
     description,
     url: "/",
-    siteName: "dotti.work",
+    siteName: SITE_NAME,
     images: [socialImage],
     type: "website",
   },

@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "dotti.work - Open source project matching",
   description:
     "Discover open source repositories matched to your stack, seniority, and contribution goals.",
+  alternates: { canonical: "/" },
 };
 
 export const dynamic = "force-static";

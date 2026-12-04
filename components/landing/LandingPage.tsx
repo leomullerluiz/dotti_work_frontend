@@ -6,62 +6,20 @@ import {
   GitBranch,
 } from "lucide-react";
 import { buttonClasses } from "@/components/ui/buttonStyles";
+import {
+  benefits,
+  landingHero,
+  landingSections,
+  matchSignals,
+  steps,
+  technologies,
+} from "@/data/landingContent";
+import { CONTACT_EMAIL } from "@/data/site";
 import { cn } from "@/utils/cn";
 import { HomeDataConsentModal } from "./HomeDataConsentModal";
 import { LandingAuthActions } from "./LandingAuthActions";
 import { SmoothAnchorLink } from "./SmoothAnchorLink";
 import { Icons } from "../ui/Icons";
-
-const technologies = [
-  "React",
-  "Next.js",
-  "TypeScript",
-  "JavaScript",
-  "Node.js",
-  "PHP",
-  "Laravel",
-  "Python",
-  "Java",
-  "Vue",
-  "Angular",
-  "WordPress",
-  "Docker",
-  "GitHub Actions",
-  "TailwindCSS",
-];
-
-const benefits = [
-  "Personalized recommendations",
-  "Open issues ready to contribute",
-  "Repository health score",
-  "Beginner-friendly projects",
-  "Save and track your contributions",
-];
-
-const steps = [
-  ["Tell us your stack", "Choose languages, frameworks, libraries, and tools."],
-  ["Choose your experience level", "Tune recommendations for Junior, Mid-Level, or Senior work."],
-  ["Discover matching projects", "See repositories ranked by compatibility and health."],
-  ["Start contributing", "Save, research, and track your contribution flow."],
-];
-
-const matchSignals = [
-  {
-    title: "Profile fit",
-    description: "Ranks repositories against stack, seniority, goals, and preferred contribution style.",
-    tags: ["Stack", "Seniority", "Goals"],
-  },
-  {
-    title: "Issue readiness",
-    description: "Highlights beginner-friendly labels, contribution type, difficulty, and issue freshness.",
-    tags: ["Labels", "Difficulty", "Freshness"],
-  },
-  {
-    title: "Repository health",
-    description: "Surfaces activity, docs, license, tests, and maintainer signals from the API.",
-    tags: ["Activity", "Docs", "License"],
-  },
-];
 
 export function LandingPage() {
   return (
@@ -86,14 +44,12 @@ export function LandingPage() {
 
       <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-16 pt-8 sm:px-6 lg:grid-cols-[1fr_0.85fr] lg:px-8 lg:pb-24 lg:pt-16">
         <div>
-          <StaticBadge tone="accent">Open source matching for developers</StaticBadge>
+          <StaticBadge tone="accent">{landingHero.eyebrow}</StaticBadge>
           <h1 className="mt-6 max-w-4xl text-4xl font-semibold tracking-tight text-zinc-950 dark:text-white sm:text-6xl">
-            Find open source projects that match your skills.
+            {landingHero.title}
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            dotti.work recommends open source repositories based on your stack,
-            seniority, contribution goals, project health, and beginner-friendly
-            signals.
+            {landingHero.description}
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a href="/onboarding" className={buttonClasses({ size: "lg" })}>
@@ -153,8 +109,8 @@ export function LandingPage() {
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            title="How it works"
-            description="A short path from profile setup to actionable contribution targets."
+            title={landingSections.howItWorks.title}
+            description={landingSections.howItWorks.description}
           />
           <div className="mt-8 grid gap-4 md:grid-cols-4">
             {steps.map(([title, description], index) => (
@@ -177,8 +133,8 @@ export function LandingPage() {
 
       <section id="technologies" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <SectionHeading
-          title="Supported technologies"
-          description="The technology catalog powers profile setup, preferences, and repository matching."
+          title={landingSections.technologies.title}
+          description={landingSections.technologies.description}
         />
         <div className="mt-8 flex flex-wrap gap-2">
           {technologies.map((technology) => (
@@ -195,8 +151,8 @@ export function LandingPage() {
       >
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 md:grid-cols-[0.8fr_1fr] lg:px-8">
           <SectionHeading
-            title="Designed for contributor momentum"
-            description="dotti.work focuses on practical signals: issue labels, health checklist, match reasons, and contribution status."
+            title={landingSections.benefits.title}
+            description={landingSections.benefits.description}
           />
           <div className="grid gap-3 sm:grid-cols-2">
             {benefits.map((benefit) => (
@@ -217,11 +173,10 @@ export function LandingPage() {
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div>
               <h2 className="text-2xl font-semibold">
-                Ready to find your next open source contribution?
+                {landingSections.callToAction.title}
               </h2>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-300">
-                Complete onboarding and get a ranked list of projects backed by
-                the dotti.work API.
+                {landingSections.callToAction.description}
               </p>
             </div>
             <a href="/onboarding" className={buttonClasses({ size: "lg" })}>
@@ -239,6 +194,12 @@ export function LandingPage() {
             <a href="https://github.com/leomullerluiz?tab=repositories&q=dotti+work" target="_blank" rel="noreferrer" className="flex items-center gap-1 hover:text-coral-600">
               <Icons.GitHubIcon fill="#000000" />
               GitHub
+            </a>
+            <SmoothAnchorLink href="#how-it-works" className="hover:text-coral-600">
+              About
+            </SmoothAnchorLink>
+            <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-coral-600">
+              Contact
             </a>
             <a href="/privacy" className="hover:text-coral-600">
               Privacy

@@ -7,6 +7,23 @@ RewriteCond %{THE_REQUEST} [[:space:]]/{2,}[^[:space:]?]* [OR]
 RewriteCond %{THE_REQUEST} [[:space:]]/[^[:space:]?]*//+[^[:space:]?]*
 RewriteRule ^ - [R=404,L]
 
+# Agent readiness for the home page.
+# - Markdown twin: /index.md (built from app/index.md/route.ts).
+# - Requests to / that ask for text/markdown get /index.md instead of HTML.
+# - DOTTI_HOME marks home responses so the Link and Vary headers below apply
+#   to them only (after an internal rewrite the variable is REDIRECT_DOTTI_HOME).
+AddType "text/markdown; charset=utf-8" .md
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteRule ^(index\.html)?$ /index.md [L,E=DOTTI_HOME:1]
+RewriteRule ^(index\.html)?$ - [E=DOTTI_HOME:1]
+
+<IfModule mod_headers.c>
+  Header set Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\"" env=DOTTI_HOME
+  Header set Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\"" env=REDIRECT_DOTTI_HOME
+  Header merge Vary Accept env=DOTTI_HOME
+  Header merge Vary Accept env=REDIRECT_DOTTI_HOME
+</IfModule>
+
 # Next static export emits /u/index.html, while public profiles are shared as
 # /u/:login. Keep the pretty URL in the browser and let the client page read it.
 RewriteRule ^u/([^/]+)/?$ /u/ [L,QSA]

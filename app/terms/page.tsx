@@ -26,6 +26,7 @@ export const metadata: Metadata = {
   title: "Termos de Uso - dotti.work",
   description:
     "Condicoes para usar o dotti.work, incluindo conta GitHub, recomendacoes, dados de repositorios e responsabilidades do usuario.",
+  alternates: { canonical: "/terms/" },
 };
 
 export const dynamic = "force-static";

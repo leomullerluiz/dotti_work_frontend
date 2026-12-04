@@ -26,6 +26,7 @@ export const metadata: Metadata = {
   title: "Politica de Privacidade - dotti.work",
   description:
     "Como o dotti.work trata dados pessoais, dados do GitHub, preferencias, historico e tecnologias locais.",
+  alternates: { canonical: "/privacy/" },
 };
 
 export const dynamic = "force-static";
